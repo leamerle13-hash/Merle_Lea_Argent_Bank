@@ -1,4 +1,5 @@
 import Account from '../components/Account'
+import { useSelector } from 'react-redux'
 
 const User = () => {
     const accounts = [
@@ -22,6 +23,10 @@ const User = () => {
         },
     ]
 
+    const user = useSelector((state) => state.user.user)
+    console.log(user.firstName);
+    
+
     const accountsDisplay = accounts.map((account) => {
         return (
             <Account
@@ -31,14 +36,13 @@ const User = () => {
                 description={account.description}
             />
         )
-
     })
 
     return (
         <main className="main bg-dark">
             <div className="header">
                 <h1>Welcome back</h1>
-                <h2>Tony Jarvis!</h2>
+                <h2>{user.firstName} {user.lastName}</h2>
                 <button className="edit-button">Edit Name</button>
             </div>
 
